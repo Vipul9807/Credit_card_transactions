@@ -56,8 +56,6 @@ FROM
 
 -- QUESTION NO 1 : Write a query to print top 5 cities with highest spends and their percentage contribution of total credit card spends.
 
--- GOOD QUESTION 
-
 WITH  cte1 AS (
 SELECT 
 	city,
@@ -105,9 +103,7 @@ FROM
 WHERE ranking = 1 ;
 
 -- QUESTION NO 3 : Write a query to print the transaction details(all columns from the table) for each card type when
--- it reaches a cumulative of 1000000 total spends(We should have 4 rows in the o/p one for each card type)
-
--- VERY GOOD QUESTION PRACTISE IT AGAIN 
+-- it reaches a cumulative of 1000000 total spends(We should have 4 rows in the o/p one for each card type) 
 
 WITH cte AS (
 SELECT 
@@ -147,8 +143,6 @@ HAVING SUM(gold_info) IS NOT NULL
 ORDER BY gold_ratio;
 
 --	QUESTION NO 5 : Write a query to print 3 columns:  city, highest_expense_type , lowest_expense_type (example format : Delhi , bills, Fuel)
-
--- GOOD QUESTION
 
 WITH cte AS (
 SELECT 
@@ -219,11 +213,10 @@ ORDER BY transaction_ratio DESC;
 
 -- QUESTION NO 9 : Which city took least number of days to reach its 500th transaction after the first transaction in that city?
 
--- BEST QUESTION 
-
-with cte as (
-select *
-,row_number() over(partition by city order by transaction_date,transaction_id) as rn
+With cte as (
+Select  
+	*,
+	row_number() over(partition by city order by transaction_date,transaction_id) as rn
 from credit_card_info)
 select top 1 city,datediff(day,min(transaction_date),max(transaction_date)) as datediff1
 from cte
